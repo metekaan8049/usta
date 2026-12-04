@@ -61,7 +61,7 @@ process.env.GEMINI_API_KEY = 'g-test';
 r = await A('/api/ai/pair', { method: 'POST', body: { images: [b64, b64], params: { angle: 'Sağ yan' } } });
 ok(r.s === 200 && r.j.new.length === 1 && globalThis.__aiCalls.at(-1).provider === 'gemini' && globalThis.__aiCalls.at(-1).images === 2, 'ücretsiz Gemini ile karşılaştırma');
 r = await A('/api/ai/one', { method: 'POST', body: { images: [b64], params: { angle: 'Ön' } } });
-ok(r.j.damages[0].part === 'ön tampon' && globalThis.__aiCalls.at(-1).model === 'gemini-flash-latest', 'Gemini tek açı analizi');
+ok(r.j.damages[0].part === 'ön tampon' && globalThis.__aiCalls.at(-1).model === 'gemini-3.5-flash', 'Gemini tek açı analizi');
 process.env.USTA_AI_PROVIDER = 'anthropic';
 await A('/api/ai/dash', { method: 'POST', body: { images: [b64] } }); ok(globalThis.__aiCalls.at(-1).provider === 'anthropic', 'sağlayıcı ayardan seçilir');
 delete process.env.USTA_AI_PROVIDER; delete process.env.GEMINI_API_KEY;
