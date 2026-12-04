@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1a4a">
+<title>Usta · Araç fotoğrafları / Vehicle photos</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:600 16px/1.5 Nunito,system-ui,sans-serif;color:#0a1a4a;background:#f7f9fc}
+header{background:#0a1a4a;color:#fff;padding:12px 16px;border-radius:0 0 22px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px #00e5ff;background:#fff}
+.word{font:italic 900 22px/1 "Exo 2",sans-serif;text-shadow:2px 2px 0 #00a8cc}
+.lang{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.lang button{padding:5px 9px!important;background:none;border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:#00e5ff;color:#0a1a4a;border-color:#00e5ff}
+main{max-width:560px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(10,26,74,.08);padding:18px;margin-bottom:14px}
+h1{font-size:24px;font-weight:900;margin:0 0 6px;letter-spacing:-.02em}h2{font-size:20px;font-weight:900;margin:0 0 4px}
+.mut{color:#55647f;margin:0}
+.plate{display:inline-block;font:700 22px/1.2 "Barlow Condensed",Arial Narrow,sans-serif;background:#fff8d6;border:2px solid #0a1a4a;border-radius:6px;padding:1px 10px;margin:8px 0}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:999px;background:var(--brand,#0a1a4a);color:#fff;font:inherit;font-weight:900;font-size:17px;padding:14px 20px;min-height:52px;cursor:pointer;margin-top:10px}
+.go.alt{background:#e6fbff;color:#0a1a4a}.go:disabled{opacity:.5}
+.steps{display:flex;gap:6px;margin:10px 0 14px}.steps i{flex:1;height:6px;border-radius:3px;background:#e1e8f2}.steps i.on{background:#00c8e6}.steps i.done{background:#0a1a4a}
+.view{aspect-ratio:4/3;border-radius:18px;background:#0a1a4a;display:grid;place-items:center;overflow:hidden;position:relative}
+.view img{width:100%;height:100%;object-fit:cover}.view svg{width:70%;opacity:.9}
+.q{font-weight:800;margin:10px 0 0}.q.good{color:#0a7a50}.q.bad{color:#b3180f}
+label{display:grid;gap:4px;font-size:14px;color:#55647f;margin-top:10px}
+input{border:1.5px solid #dbe3ee;border-radius:14px;padding:12px;font:inherit;color:#0a1a4a;min-height:48px}
+.res li{margin:4px 0}.tag{display:inline-block;background:#fff1f0;color:#b3180f;border-radius:10px;padding:2px 8px;font-size:14px;font-weight:800}
+.ok{background:#e8f8f1;color:#0a7a50}
+.small{font-size:12px;color:#55647f}
+code{font-size:12px;overflow-wrap:anywhere}
+.busy{position:fixed;inset:0;background:rgba(6,16,46,.72);display:grid;place-items:center;z-index:10}
+.busy div{background:#fff;border-radius:24px;padding:22px;text-align:center;max-width:300px}
+.busy img{width:80px;height:80px;border-radius:50%;box-shadow:0 0 0 3px #00e5ff;animation:b 1.2s ease-in-out infinite}
+@keyframes b{50%{transform:translateY(-8px)}}
+footer a{color:#55647f}footer{text-align:center;font-size:12px;color:#55647f;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/logo.jpg" alt=""><span class="word">USTA</span></div><div class="lang"><button data-l="tr" aria-pressed="true">TR</button> <button data-l="en" aria-pressed="false">EN</button> <button data-l="de" aria-pressed="false">DE</button> <button data-l="ru" aria-pressed="false">RU</button></div></header>
+<main>
+  <section class="card" id="sIntro">
+    <img id="iLogo" alt="" hidden style="max-width:160px;max-height:70px;display:block;margin:0 0 10px">
+    <h1 data-t="hello"></h1>
+    <p class="mut" id="iFirm"></p>
+    <span class="plate" id="iPlate"></span><p class="mut" id="iCar"></p>
+    <p data-t="why" style="margin:10px 0 0"></p>
+    <ul class="mut" style="padding-left:20px;margin:8px 0 0"><li data-t="b1"></li><li data-t="b2"></li><li data-t="b3"></li></ul>
+    <button class="go" id="start" data-t="start"></button>
+  </section>
+  <section class="card" id="sDead" hidden><h1 data-t="dead"></h1><p class="mut" id="deadWhy"></p></section>
+  <section class="card" id="sShot" hidden>
+    <div class="steps" id="steps"></div>
+    <h2 id="stT"></h2><p class="mut" id="stTip"></p>
+    <div class="view" id="stView" style="margin-top:12px"></div>
+    <p class="q" id="stQ"></p>
+    <label class="go" id="stShotL"><span id="stShot"></span><input type="file" accept="image/*" capture="environment" id="stFile" hidden></label>
+    <button class="go" id="stNext" hidden></button>
+    <button class="go alt" id="stSkip"></button>
+    <p class="small" id="qInfo" hidden></p>
+  </section>
+  <section class="card" id="sDone" hidden>
+    <h2 data-t="last"></h2>
+    <label><span data-t="name"></span><input id="dName" maxlength="80" autocomplete="name"></label>
+    <label><span data-t="tel"></span><input id="dTel" maxlength="30" type="tel" autocomplete="tel"></label>
+    <button class="go" id="finish" data-t="send"></button>
+    <p class="q bad" id="finishMsg"></p>
+    <p class="small" data-t="consent" style="margin-top:10px"></p>
+  </section>
+  <section class="card" id="sRes" hidden>
+    <h1 data-t="thanks"></h1>
+    <p class="mut" data-t="sent"></p>
+    <div id="resList" class="res" style="margin-top:10px"></div>
+    <p class="small" style="margin-top:14px" data-t="proof"></p>
+    <div id="resHash"></div>
+  </section>
+</main>
+<div class="busy" id="busy" hidden><div><img src="/logo.jpg" alt=""><p id="busyT" style="font-weight:800;margin:12px 0 0"></p></div></div>
+<footer>Usta · <span data-t="neutral"></span> · <span data-t="bg"></span> · <a href="/gizlilik.html" data-t="priv"></a></footer>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+const T={
+ tr:{queued:'{n} fotoğraf internet gelince gönderilecek.',offline:'İnternet yok. Bağlantı gelince tekrar bas; fotoğrafların telefonda duruyor.',hello:'Aracın fotoğraflarını çekelim',why:'Bu fotoğraflar, aracın şu anki durumunun kaydıdır. İleride "bu hasar sende oldu" denirse kanıtın olur.',b1:'Üye olmana gerek yok',b2:'Usta her açıyı tek tek söyler',b3:'Yaklaşık 2 dakika sürer',start:'Başla',dead:'Bu bağlantı kullanılamıyor',used:'Bu bağlantı daha önce kullanıldı.',expired:'Bu bağlantının süresi doldu. Firmadan yeni bağlantı iste.',notfound:'Bağlantı geçersiz.',
+  shot:'Fotoğraf çek',again:'Tekrar çek',next:'Devam',useAnyway:'Yine de kullan',skip:'Bu açıyı atla',good:'Fotoğraf net. Devam edebilirsin.',dark:'Fotoğraf çok karanlık, ışıklı yerde tekrar çek.',bright:'Fotoğraf çok parlak, yansımayı önleyip tekrar çek.',blur:'Fotoğraf bulanık görünüyor, telefonu sabit tutup tekrar çek.',upl:'Yükleniyor…',uplErr:'Yüklenemedi, tekrar dene.',
+  last:'Son adım',name:'Adın soyadın (isteğe bağlı)',tel:'Telefonun (isteğe bağlı)',send:'Fotoğrafları gönder',consent:'Gönder\'e basınca fotoğrafların, çekim zamanları ve konumunla birlikte aracı aldığın firmaya iletilir.',busy:'Usta bakıyor…',
+  thanks:'Teşekkürler, fotoğrafların iletildi',sent:'Firma raporu kendi panelinde görüyor.',none:'Usta görünür bir hasar bulmadı.',found:'Usta şunları işaretledi:',proof:'Fotoğraflarının dijital parmak izleri (sonradan değiştirilirse tutmaz):',neutral:'tarafsız araç durum kaydı',bg:'bir BeenGet ürünü',priv:'Gizlilik',firm:'Firma',
+  out:'Teslim alırken',in:'İade ederken',need1:'En az bir dış açı fotoğrafı gerekli.',
+  steps:[['front','Aracın önü','Aracın tam önüne geç, 3-4 adım geri çekil. Tampon, kaput ve farlar kadrajda olsun.'],['left','Sol yan (sürücü tarafı)','Aracın sol yanına geç. Ön ve arka tekerlek kadraja girsin.'],['rear','Aracın arkası','Arkaya geç. Bagaj, stoplar, tampon ve plaka görünsün.'],['right','Sağ yan','Sağ yanına geç. Ön ve arka tekerlek kadraja girsin.'],['dash','Gösterge paneli','Kontağı aç. Kilometre ve yakıt göstergesi net görünsün.'],['extra','Ek fotoğraf (isteğe bağlı)','Jant, cam ya da iç mekânda dikkat çeken bir yer varsa çek. Yoksa atla.']]},
+ en:{queued:'{n} photo(s) will be sent when you are back online.',offline:'No internet. Tap again when you are online; your photos are kept on the phone.',hello:'Let\'s photograph the car',why:'These photos record the car\'s condition right now. If anyone later says "you caused this damage", you have proof.',b1:'No sign-up needed',b2:'Usta tells you each angle',b3:'Takes about 2 minutes',start:'Start',dead:'This link can\'t be used',used:'This link has already been used.',expired:'This link has expired. Ask the company for a new one.',notfound:'Invalid link.',
+  shot:'Take photo',again:'Retake',next:'Continue',useAnyway:'Use anyway',skip:'Skip this angle',good:'Photo is sharp. You can continue.',dark:'Photo is too dark, retake in better light.',bright:'Photo is too bright, avoid reflections and retake.',blur:'Photo looks blurry, hold the phone steady and retake.',upl:'Uploading…',uplErr:'Upload failed, try again.',
+  last:'Last step',name:'Your name (optional)',tel:'Your phone (optional)',send:'Send photos',consent:'By tapping Send, your photos with their time and location are shared with the rental company.',busy:'Usta is checking…',
+  thanks:'Thank you, your photos were sent',sent:'The company can see the report in its panel.',none:'Usta found no visible damage.',found:'Usta marked:',proof:'Digital fingerprints of your photos (they won\'t match if altered):',neutral:'neutral vehicle condition record',bg:'a BeenGet product',priv:'Privacy',firm:'Company',
+  out:'Picking up',in:'Returning',need1:'At least one exterior photo is required.',
+  steps:[['front','Front of the car','Stand in front of the car, 3-4 steps back. Bumper, bonnet and lights in frame.'],['left','Left side (driver side)','Go to the left side. Both wheels in frame.'],['rear','Rear of the car','Go to the back. Boot, lights, bumper and plate visible.'],['right','Right side','Go to the right side. Both wheels in frame.'],['dash','Dashboard','Turn on the ignition. Mileage and fuel gauge clearly visible.'],['extra','Extra photo (optional)','If a wheel, glass or the interior has something notable, take a photo. Otherwise skip.']]},
+ de:{queued:'{n} Foto(s) werden gesendet, sobald Internet da ist.',offline:'Kein Internet. Tippen Sie erneut, wenn Sie online sind; die Fotos bleiben auf dem Handy.',hello:'Fotografieren wir das Auto',why:'Diese Fotos halten den aktuellen Zustand des Autos fest. Falls später jemand sagt „Sie haben diesen Schaden verursacht“, haben Sie einen Beweis.',b1:'Keine Registrierung nötig',b2:'Usta sagt Ihnen jede Ansicht an',b3:'Dauert etwa 2 Minuten',start:'Los geht’s',dead:'Dieser Link ist nicht nutzbar',used:'Dieser Link wurde bereits verwendet.',expired:'Dieser Link ist abgelaufen. Bitten Sie die Firma um einen neuen.',notfound:'Ungültiger Link.',
+  shot:'Foto aufnehmen',again:'Neu aufnehmen',next:'Weiter',useAnyway:'Trotzdem verwenden',skip:'Diese Ansicht überspringen',good:'Foto ist scharf. Sie können weitermachen.',dark:'Foto ist zu dunkel, bitte bei besserem Licht neu aufnehmen.',bright:'Foto ist zu hell, Spiegelungen vermeiden und neu aufnehmen.',blur:'Foto wirkt unscharf, Handy ruhig halten und neu aufnehmen.',upl:'Wird hochgeladen…',uplErr:'Hochladen fehlgeschlagen, bitte erneut versuchen.',
+  last:'Letzter Schritt',name:'Ihr Name (optional)',tel:'Ihre Telefonnummer (optional)',send:'Fotos senden',consent:'Mit „Senden“ werden Ihre Fotos mit Zeit und Standort an die Vermietfirma übermittelt.',busy:'Usta prüft…',
+  thanks:'Danke, Ihre Fotos wurden gesendet',sent:'Die Firma sieht den Bericht in ihrem Panel.',none:'Usta hat keinen sichtbaren Schaden gefunden.',found:'Usta hat markiert:',proof:'Digitale Fingerabdrücke Ihrer Fotos (stimmen nicht mehr, wenn verändert):',neutral:'neutraler Fahrzeugzustandsbericht',firm:'Firma',bg:'ein BeenGet-Produkt',priv:'Datenschutz',
+  out:'Abholung',in:'Rückgabe',need1:'Mindestens ein Außenfoto ist erforderlich.',
+  steps:[['front','Vorderseite','Stellen Sie sich vor das Auto, 3-4 Schritte zurück. Stoßstange, Motorhaube und Scheinwerfer im Bild.'],['left','Linke Seite (Fahrerseite)','Gehen Sie zur linken Seite. Beide Räder im Bild.'],['rear','Rückseite','Gehen Sie nach hinten. Kofferraum, Rückleuchten, Stoßstange und Kennzeichen sichtbar.'],['right','Rechte Seite','Gehen Sie zur rechten Seite. Beide Räder im Bild.'],['dash','Armaturenbrett','Zündung an. Kilometerstand und Tankanzeige gut sichtbar.'],['extra','Zusatzfoto (optional)','Falls an Felge, Scheibe oder Innenraum etwas auffällt, fotografieren. Sonst überspringen.']]},
+ ru:{queued:'{n} фото будут отправлены при появлении интернета.',offline:'Нет интернета. Нажмите снова, когда появится связь; фото сохранены в телефоне.',hello:'Сфотографируем автомобиль',why:'Эти фото фиксируют текущее состояние автомобиля. Если позже скажут «это повреждение ваше», у вас будет доказательство.',b1:'Регистрация не нужна',b2:'Usta подскажет каждый ракурс',b3:'Займёт около 2 минут',start:'Начать',dead:'Ссылку нельзя использовать',used:'Эта ссылка уже использована.',expired:'Срок действия ссылки истёк. Попросите у компании новую.',notfound:'Неверная ссылка.',
+  shot:'Сделать фото',again:'Переснять',next:'Далее',useAnyway:'Всё равно использовать',skip:'Пропустить ракурс',good:'Фото чёткое. Можно продолжать.',dark:'Фото слишком тёмное, переснимите при лучшем освещении.',bright:'Фото слишком светлое, избегайте бликов и переснимите.',blur:'Фото размыто, держите телефон ровно и переснимите.',upl:'Загрузка…',uplErr:'Не удалось загрузить, попробуйте ещё раз.',
+  last:'Последний шаг',name:'Ваше имя (необязательно)',tel:'Ваш телефон (необязательно)',send:'Отправить фото',consent:'Нажимая «Отправить», вы передаёте фото со временем и местом съёмки компании по аренде.',busy:'Usta проверяет…',
+  thanks:'Спасибо, ваши фото отправлены',sent:'Компания видит отчёт в своей панели.',none:'Usta не нашёл видимых повреждений.',found:'Usta отметил:',proof:'Цифровые отпечатки ваших фото (не совпадут при изменении):',neutral:'нейтральная фиксация состояния авто',firm:'Компания',bg:'продукт BeenGet',priv:'Конфиденциальность',
+  out:'Получение',in:'Возврат',need1:'Нужно хотя бы одно фото снаружи.',
+  steps:[['front','Перед автомобиля','Встаньте перед автомобилем, отойдите на 3-4 шага. Бампер, капот и фары в кадре.'],['left','Левая сторона (водительская)','Подойдите к левой стороне. Оба колеса в кадре.'],['rear','Задняя часть','Подойдите сзади. Багажник, фонари, бампер и номер видны.'],['right','Правая сторона','Подойдите к правой стороне. Оба колеса в кадре.'],['dash','Приборная панель','Включите зажигание. Пробег и уровень топлива хорошо видны.'],['extra','Доп. фото (необязательно)','Если на диске, стекле или в салоне есть что-то заметное, сфотографируйте. Иначе пропустите.']]}};
+let L=(()=>{const n=(navigator.language||'tr').slice(0,2);return ['tr','en','de','ru'].includes(n)?n:'en';})();const $=s=>document.querySelector(s);const tok=location.pathname.split('/k/')[1]||'';
+let info=null,i=0,pend=null,geo=null;
+function tr(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));if(info)intro();if(!$('#sShot').hidden)step();}
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;tr();}));
+function intro(){$('#iFirm').textContent=`${T[L].firm}: ${info.firm} · ${info.phase==='out'?T[L].out:T[L].in}`;$('#iPlate').textContent=info.plate||'—';$('#iCar').textContent=[info.car,info.note].filter(Boolean).join(' · ');}
+const CAM='<svg viewBox="0 0 48 48" fill="none" stroke="#00e5ff" stroke-width="2.5"><rect x="5" y="12" width="38" height="28" rx="5"/><circle cx="24" cy="26" r="8"/><path d="M17 12l3-5h8l3 5"/></svg>';
+function step(){const s=T[L].steps[i];$('#steps').innerHTML=T[L].steps.map((_,k)=>`<i class="${k<i?'done':k===i?'on':''}"></i>`).join('');$('#stT').textContent=`${i+1}/6 · ${s[1]}`;$('#stTip').textContent=s[2];
+ if(!pend){$('#stView').innerHTML=CAM;$('#stQ').textContent='';$('#stNext').hidden=true;$('#stShot').textContent=T[L].shot;$('#stShotL').classList.remove('alt');}else{$('#stShot').textContent=T[L].again;$('#stShotL').classList.add('alt');$('#stNext').textContent=pend.q.ok?T[L].next:T[L].useAnyway;}
+ $('#stSkip').textContent=T[L].skip;}
+async function quality(blob){try{const bmp=await createImageBitmap(blob);const W=320,H=Math.max(1,Math.round(bmp.height*W/bmp.width));const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(bmp,0,0,W,H);
+ const d=x.getImageData(0,0,W,H).data,g=new Float32Array(W*H);let sum=0;for(let k=0;k<W*H;k++){const v=.299*d[k*4]+.587*d[k*4+1]+.114*d[k*4+2];g[k]=v;sum+=v;}const mean=sum/(W*H);let s1=0,s2=0,n=0;
+ for(let y=1;y<H-1;y++)for(let xx=1;xx<W-1;xx++){const k=y*W+xx;const l=4*g[k]-g[k-1]-g[k+1]-g[k-W]-g[k+W];s1+=l;s2+=l*l;n++;}const v=n?s2/n-(s1/n)**2:0;
+ if(mean<45)return {ok:false,m:'dark'};if(mean>238)return {ok:false,m:'bright'};if(v<35)return {ok:false,m:'blur'};return {ok:true,m:'good'};}catch(e){return {ok:true,m:'good'}}}
+async function shrink(file){const bmp=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.85));}
+async function hex(blob){try{const b=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
+$('#stFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const blob=await shrink(f);const q=await quality(blob);pend={blob,q};
+ $('#stView').innerHTML='';const im=new Image();im.src=URL.createObjectURL(blob);$('#stView').appendChild(im);$('#stQ').textContent=T[L][q.m];$('#stQ').className='q '+(q.ok?'good':'bad');$('#stNext').hidden=false;step();});
+const Q=new Map();
+async function up(a,blob){const r=await fetch(`/api/link/${encodeURIComponent(tok)}/photo?angle=${a}`,{method:'POST',body:blob,headers:{'content-type':'image/jpeg'}});if(!r.ok){const e=new Error('up');e.status=r.status;throw e;}}
+async function flush(){for(const [a,b] of [...Q]){try{await up(a,b);Q.delete(a);}catch(e){if(e.status)Q.delete(a);else return false;}}qInfo();return Q.size===0;}
+function qInfo(){const el=$('#qInfo');if(el){el.hidden=!Q.size;el.textContent=T[L].queued.replace('{n}',Q.size);}}
+addEventListener('online',()=>flush());
+async function next(){const a=T.tr.steps[i][0];
+ if(pend){$('#busy').hidden=false;$('#busyT').textContent=T[L].upl;
+  try{await up(a,pend.blob);done.add(a);}
+  catch(e){if(!e.status){Q.set(a,pend.blob);done.add(a);qInfo();}else{$('#busy').hidden=true;$('#stQ').textContent=T[L].uplErr;$('#stQ').className='q bad';return;}}$('#busy').hidden=true;}
+ pend=null;i++;if(i>=6){$('#sShot').hidden=true;$('#sDone').hidden=false;return;}step();}
+const done=new Set();
+$('#stNext').addEventListener('click',next);$('#stSkip').addEventListener('click',()=>{pend=null;next();});
+$('#start').addEventListener('click',()=>{$('#sIntro').hidden=true;$('#sShot').hidden=false;i=0;step();
+ try{navigator.geolocation?.getCurrentPosition(p=>{geo={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};},()=>{},{enableHighAccuracy:true,timeout:15000});}catch(e){}});
+$('#finish').addEventListener('click',async()=>{if(![...done].some(a=>['front','rear','left','right'].includes(a))){alert(T[L].need1);$('#sDone').hidden=true;$('#sShot').hidden=false;i=0;step();return;}
+ if(Q.size&&!(await flush())){$('#finishMsg').textContent=T[L].offline;return;}
+ $('#busy').hidden=false;$('#busyT').textContent=T[L].busy;$('#finish').disabled=true;
+ try{const r=await fetch(`/api/link/${encodeURIComponent(tok)}/finish`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('#dName').value,tel:$('#dTel').value,geo})});const j=await r.json();if(!r.ok)throw new Error(j.error);
+  $('#sDone').hidden=true;$('#sRes').hidden=false;
+  $('#resList').innerHTML=j.found.length?`<p style="margin:0">${T[L].found}</p><ul>${j.found.map(d=>`<li><span class="tag">${esc(tw(d.part))}</span> ${esc(tw(d.type))} · ${esc(tw(d.severity))}</li>`).join('')}</ul>`:`<p class="tag ok">${T[L].none}</p>`;
+  $('#resHash').innerHTML=Object.entries(j.hashes||{}).map(([a,h])=>`<p class="small" style="margin:2px 0">${esc(T[L].steps.find(s=>s[0]===a)?.[1]||a)}: <code>${esc(h.slice(0,32))}…</code></p>`).join('');}
+ catch(e){alert(e.message||'Hata');$('#finish').disabled=false;}
+ $('#busy').hidden=true;});
+const EN={'ön tampon':'front bumper','kaput':'bonnet','ön cam':'windscreen','tavan':'roof','arka cam':'rear window','bagaj kapağı':'boot lid','arka tampon':'rear bumper','sol ön çamurluk':'left front wing','sol ön kapı':'left front door','sol arka kapı':'left rear door','sol arka çamurluk':'left rear wing','sol ayna':'left mirror','sol ön jant':'left front wheel','sol arka jant':'left rear wheel','sağ ön çamurluk':'right front wing','sağ ön kapı':'right front door','sağ arka kapı':'right rear door','sağ arka çamurluk':'right rear wing','sağ ayna':'right mirror','sağ ön jant':'right front wheel','sağ arka jant':'right rear wheel','çizik':'scratch','göçük':'dent','boya hasarı':'paint damage','çatlak':'crack','kırık':'broken','jant sürtmesi':'kerbed wheel','eksik parça':'missing part','hafif':'minor','orta':'moderate','ağır':'severe'};
+const DE={'ön tampon':'Frontstoßstange','kaput':'Motorhaube','ön cam':'Windschutzscheibe','tavan':'Dach','arka cam':'Heckscheibe','bagaj kapağı':'Kofferraumdeckel','arka tampon':'Heckstoßstange','sol ön çamurluk':'Kotflügel vorne links','sol ön kapı':'Tür vorne links','sol arka kapı':'Tür hinten links','sol arka çamurluk':'Seitenteil hinten links','sol ayna':'Außenspiegel links','sol ön jant':'Felge vorne links','sol arka jant':'Felge hinten links','sağ ön çamurluk':'Kotflügel vorne rechts','sağ ön kapı':'Tür vorne rechts','sağ arka kapı':'Tür hinten rechts','sağ arka çamurluk':'Seitenteil hinten rechts','sağ ayna':'Außenspiegel rechts','sağ ön jant':'Felge vorne rechts','sağ arka jant':'Felge hinten rechts','çizik':'Kratzer','göçük':'Delle','boya hasarı':'Lackschaden','çatlak':'Riss','kırık':'Bruch','jant sürtmesi':'Bordsteinschaden','eksik parça':'fehlendes Teil','hafif':'leicht','orta':'mittel','ağır':'schwer'};
+const RU={'ön tampon':'передний бампер','kaput':'капот','ön cam':'лобовое стекло','tavan':'крыша','arka cam':'заднее стекло','bagaj kapağı':'крышка багажника','arka tampon':'задний бампер','sol ön çamurluk':'левое переднее крыло','sol ön kapı':'левая передняя дверь','sol arka kapı':'левая задняя дверь','sol arka çamurluk':'левое заднее крыло','sol ayna':'левое зеркало','sol ön jant':'левый передний диск','sol arka jant':'левый задний диск','sağ ön çamurluk':'правое переднее крыло','sağ ön kapı':'правая передняя дверь','sağ arka kapı':'правая задняя дверь','sağ arka çamurluk':'правое заднее крыло','sağ ayna':'правое зеркало','sağ ön jant':'правый передний диск','sağ arka jant':'правый задний диск','çizik':'царапина','göçük':'вмятина','boya hasarı':'повреждение краски','çatlak':'трещина','kırık':'поломка','jant sürtmesi':'потёртость диска','eksik parça':'отсутствует деталь','hafif':'лёгкое','orta':'среднее','ağır':'серьёзное'};
+const tw=w=>{const key=String(w||'').toLocaleLowerCase('tr');return L==='tr'?w:((L==='de'?DE:L==='ru'?RU:EN)[key]||EN[key]||w);};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch(`/api/link/${encodeURIComponent(tok)}`).then(async r=>{const j=await r.json();if(!r.ok){$('#sIntro').hidden=true;$('#sDead').hidden=false;$('#deadWhy').textContent=T[L].notfound;return;}
+ info=j;if(j.brand){document.querySelector('header').style.background=j.brand;document.querySelector('meta[name=theme-color]').content=j.brand;document.documentElement.style.setProperty('--brand',j.brand);}
+ if(j.logo){$('#iLogo').src=j.logo;$('#iLogo').hidden=false;}
+ if(j.state!=='open'){$('#sIntro').hidden=true;$('#sDead').hidden=false;$('#deadWhy').textContent=T[L][j.state];}tr();}).catch(()=>{});
+tr();
+</script>
+</body>
+</html>
