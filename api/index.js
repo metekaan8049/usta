@@ -351,6 +351,18 @@ async function route(request) {
   }
 
   // --- firmalar (BeenGet Bookings tedarikçi listesi)
+  if (p === 'diag/ai' && m === 'GET') {
+    if (!u) throw new HttpError(401, 'Giriş gerekli');
+    const c = cfg(); const out = { provider: aiProvider(c), model: c.geminiModel };
+    const probe = async (name, url, opt = {}) => {
+      const t0 = Date.now();
+      try { const r = await fetch(url, { ...opt, signal: AbortSignal.timeout(8000) }); out[name] = { status: r.status, ms: Date.now() - t0, body: (await r.text()).slice(0, 200) }; }
+      catch (e) { out[name] = { error: e.name + ': ' + e.message + (e.cause ? ' / ' + (e.cause.code || e.cause.message) : ''), ms: Date.now() - t0 }; }
+    };
+    await probe('google', 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(c.geminiModel), { headers: { 'x-goog-api-key': c.geminiKey } });
+    await probe('anthropic', 'https://api.anthropic.com/v1/models', { headers: { 'anthropic-version': '2023-06-01' } });
+    return json(out);
+  }
   if (p === 'firms' && m === 'GET') return json({ firms: await sb('us_firms?select=name,aliases,supplier&order=name.asc&limit=1000') });
 
   // --- raporlar
