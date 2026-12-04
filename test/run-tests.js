@@ -57,6 +57,14 @@ r = await A('/api/ai/pair', { method: 'POST', body: { images: [b64, b64], params
 ok(r.s === 200 && r.j.new.length === 1 && r.j.comparable, 'karşılaştırma');
 ok(globalThis.__aiCalls.at(-1).model.includes('sonnet'), 'karşılaştırmada güçlü model');
 r = await A('/api/ai/dash', { method: 'POST', body: { images: [b64] } }); ok(r.j.km > 0 && r.j.fuel === 60, 'gösterge okunur');
+process.env.GEMINI_API_KEY = 'g-test';
+r = await A('/api/ai/pair', { method: 'POST', body: { images: [b64, b64], params: { angle: 'Sağ yan' } } });
+ok(r.s === 200 && r.j.new.length === 1 && globalThis.__aiCalls.at(-1).provider === 'gemini' && globalThis.__aiCalls.at(-1).images === 2, 'ücretsiz Gemini ile karşılaştırma');
+r = await A('/api/ai/one', { method: 'POST', body: { images: [b64], params: { angle: 'Ön' } } });
+ok(r.j.damages[0].part === 'ön tampon' && globalThis.__aiCalls.at(-1).model === 'gemini-flash-latest', 'Gemini tek açı analizi');
+process.env.USTA_AI_PROVIDER = 'anthropic';
+await A('/api/ai/dash', { method: 'POST', body: { images: [b64] } }); ok(globalThis.__aiCalls.at(-1).provider === 'anthropic', 'sağlayıcı ayardan seçilir');
+delete process.env.USTA_AI_PROVIDER; delete process.env.GEMINI_API_KEY;
 ok((await A('/api/ai/serbest', { method: 'POST', body: { images: [b64] } })).s === 400, 'serbest komut yok');
 ok((await anon('/api/ai/one', { method: 'POST', body: { images: [b64] } })).s === 401, 'girişsiz analiz yok');
 db.us_users.find((u) => u.email === 'ali@x.com').ai_count = 9999; db.us_users.find((u) => u.email === 'ali@x.com').ai_day = new Date().toISOString().slice(0, 10);

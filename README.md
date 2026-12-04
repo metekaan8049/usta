@@ -21,7 +21,10 @@ Vercel + Supabase üzerinde çalışır, hiçbir npm paketi gerektirmez.
 | `SUPABASE_URL` | evet | Supabase › Settings › API › Project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | evet | Supabase › Settings › API › service_role / secret (Secret olarak) |
 | `SESSION_SECRET` | evet | 32+ karakter rastgele metin |
-| `ANTHROPIC_API_KEY` | evet | yapay zekâ analizi için |
+| `GEMINI_API_KEY` | biri yeter | ücretsiz yapay zekâ (Google AI Studio, aistudio.google.com/apikey). Varsa öncelikli kullanılır |
+| `GEMINI_MODEL` | hayır | varsayılan `gemini-flash-latest` |
+| `ANTHROPIC_API_KEY` | biri yeter | ücretli Claude analizi (console.anthropic.com) |
+| `USTA_AI_PROVIDER` | hayır | `gemini` veya `anthropic`; iki anahtar da varsa hangisinin kullanılacağı |
 | `APP_URL` | evet | ör. `https://usta.beengetbookings.com` (kiracı linkleri bununla üretilir) |
 | `RESEND_API_KEY`, `MAIL_FROM` | hayır | şifre yenileme e-postası |
 | `USTA_AI_DAILY_LIMIT` | hayır | kullanıcı başına günlük analiz sınırı (varsayılan 200) |

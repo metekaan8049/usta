@@ -2,7 +2,7 @@
 import {
   cfg, sb, q, insert, patch, HttpError, json, getCookie, sessionCookie, signSession, verifySession,
   hashPassword, checkPassword, sha256, randomToken, newId, storageUpload, storageSign, storageDownload,
-  storageDelete, audit, sendEmail,
+  storageDelete, audit, sendEmail, aiProvider,
 } from '../lib/core.js';
 import { runAi } from '../lib/ai.js';
 
@@ -234,7 +234,7 @@ async function route(request) {
   if (p === 'auth/logout' && m === 'POST') return json({ ok: true }, 200, { 'Set-Cookie': sessionCookie('', 0) });
   if (p === 'auth/forgot' && m === 'POST') return forgot(request);
   if (p === 'auth/reset' && m === 'POST') return reset(request);
-  if (p === 'me' && m === 'GET') { if (!u) return json({ user: null }); return json({ user: pub(u), ai: !!cfg().anthropicKey }); }
+  if (p === 'me' && m === 'GET') { if (!u) return json({ user: null }); return json({ user: pub(u), ai: !!aiProvider() }); }
   if (p === 'me/profile' && (m === 'PUT' || m === 'PATCH')) {
     need(u); const b = await body(request);
     if (u.isStaff) { // personel yalnızca kendi adını ve telefonunu değiştirir
@@ -456,7 +456,7 @@ async function route(request) {
       const outPhotos = {}; if (base) for (const [k, v] of Object.entries(base.data?.photos || {})) if (k.startsWith('out_')) outPhotos[k.slice(4)] = v.id;
       const photoIds = Object.fromEntries(Object.entries(ph).map(([a, v]) => [a, v.id]));
       let res = { old: [], nw: [], km: [null, null], fuel: [null, null], status: {} }; let aiNote = '';
-      if (cfg().anthropicKey) { try { res = await analyzeServer(owner, photoIds, l.phase, outPhotos, role); } catch (e) { aiNote = e.message; } } else aiNote = 'Yapay zekâ kapalı';
+      if (aiProvider()) { try { res = await analyzeServer(owner, photoIds, l.phase, outPhotos, role); } catch (e) { aiNote = e.message; } } else aiNote = 'Yapay zekâ kapalı';
       const photos = Object.fromEntries(Object.entries(ph).map(([a, v]) => [`${l.phase}_${a}`, v]));
       const party = { name: str(b.name, 80), tel: str(b.tel, 30), contract: '', place: '' };
       let reportId;

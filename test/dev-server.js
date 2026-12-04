@@ -30,15 +30,22 @@ const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, opt = {}) => {
   const u = new URL(String(url)); const method = opt.method || 'GET';
   const resp = (d, s = 200) => new Response(d === null ? null : JSON.stringify(d), { status: s });
+  const mockOut = (text) => {
+    if (text.includes('gösterge paneli')) return { km: 12000 + globalThis.__aiCalls.length * 100, fuel: 60 };
+    if (text.includes('İki fotoğraf')) return { new: text.includes('"Sağ yan"') ? [{ part: 'sağ ön kapı', type: 'göçük', severity: 'orta', box: [0.3, 0.3, 0.2, 0.2], conf: 0.9 }] : [], comparable: true };
+    if (text.includes('kare')) return { frames: [{ i: 0, view: 'on', net: true }, { i: 2, view: 'sol', net: true }, { i: 4, view: 'arka', net: true }, { i: 6, view: 'sag', net: true }] };
+    return { vehicle: true, damages: text.includes('"Ön"') ? [{ part: 'ön tampon', type: 'çizik', severity: 'hafif', box: [0.2, 0.5, 0.2, 0.1], conf: 0.8 }] : [], quality: 'iyi' };
+  };
   if (u.hostname === 'api.anthropic.com') {
     const b = JSON.parse(opt.body); const text = b.messages[0].content.find((c) => c.type === 'text').text;
-    globalThis.__aiCalls.push({ model: b.model, text: text.slice(0, 60), images: b.messages[0].content.length - 1 });
-    let out;
-    if (text.includes('gösterge paneli')) out = { km: 12000 + globalThis.__aiCalls.length * 100, fuel: 60 };
-    else if (text.includes('İki fotoğraf')) out = { new: text.includes('"Sağ yan"') ? [{ part: 'sağ ön kapı', type: 'göçük', severity: 'orta', box: [0.3, 0.3, 0.2, 0.2], conf: 0.9 }] : [], comparable: true };
-    else if (text.includes('kare')) out = { frames: [{ i: 0, view: 'on', net: true }, { i: 2, view: 'sol', net: true }, { i: 4, view: 'arka', net: true }, { i: 6, view: 'sag', net: true }] };
-    else out = { vehicle: true, damages: text.includes('"Ön"') ? [{ part: 'ön tampon', type: 'çizik', severity: 'hafif', box: [0.2, 0.5, 0.2, 0.1], conf: 0.8 }] : [], quality: 'iyi' };
-    return new Response(JSON.stringify({ content: [{ type: 'text', text: '```json\n' + JSON.stringify(out) + '\n```' }] }), { status: 200 });
+    globalThis.__aiCalls.push({ provider: 'anthropic', model: b.model, text: text.slice(0, 60), images: b.messages[0].content.length - 1 });
+    return new Response(JSON.stringify({ content: [{ type: 'text', text: '```json\n' + JSON.stringify(mockOut(text)) + '\n```' }] }), { status: 200 });
+  }
+  if (u.hostname === 'generativelanguage.googleapis.com') {
+    if (opt.headers['x-goog-api-key'] !== process.env.GEMINI_API_KEY) return resp({ error: { message: 'bad key' } }, 400);
+    const b = JSON.parse(opt.body); const parts = b.contents[0].parts; const text = parts.find((x) => x.text).text;
+    globalThis.__aiCalls.push({ provider: 'gemini', model: decodeURIComponent(u.pathname.split('/models/')[1].split(':')[0]), text: text.slice(0, 60), images: parts.length - 1 });
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(mockOut(text)) }] } }] }), { status: 200 });
   }
   if (u.hostname === 'api.resend.com') return resp({ id: 'm1' });
   if (!u.pathname.startsWith('/sb/')) return realFetch(url, opt);
