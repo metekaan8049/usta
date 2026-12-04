@@ -394,7 +394,7 @@ td.n{white-space:nowrap}
   <h2 class="ptitle">Araçlar</h2>
   <p class="psub">Her aracın kontrol geçmişi ve hasar haritası tek yerde.</p>
   <span class="sampleTag" id="carsSample" hidden>Örnek veri</span>
-  <div class="tools"><input id="carQ" placeholder="Plaka veya model ara" aria-label="Araç ara"></div>
+  <div class="tools"><input id="carQ" type="search" name="usta-car-q" autocomplete="off" placeholder="Plaka veya model ara" aria-label="Araç ara"></div>
   <div class="cgrid" id="cgrid"></div>
   <div class="panel detail" id="cdetail" hidden></div>
 </section>
@@ -402,7 +402,7 @@ td.n{white-space:nowrap}
   <h2 class="ptitle">Geçmiş</h2>
   <p class="psub">Tüm kontroller ve belgeler. Plaka, araç ya da karşı taraf adıyla ara.</p>
   <span class="sampleTag" id="histSample" hidden>Örnek veri: kendi kayıtların gelince bunlar kaybolur.</span>
-  <div class="tools"><input id="histQ" placeholder="Ara: plaka, araç, kişi" aria-label="Geçmişte ara"><div class="chips" id="histF"><button data-f="all" aria-pressed="true">Tümü</button><button data-f="new" aria-pressed="false">Yeni hasarlı</button><button data-f="doc" aria-pressed="false">Belgeli</button><button data-f="month" aria-pressed="false">Bu ay</button></div></div>
+  <div class="tools"><input id="histQ" type="search" name="usta-hist-q" autocomplete="off" placeholder="Ara: plaka, araç, kişi" aria-label="Geçmişte ara"><div class="chips" id="histF"><button data-f="all" aria-pressed="true">Tümü</button><button data-f="new" aria-pressed="false">Yeni hasarlı</button><button data-f="doc" aria-pressed="false">Belgeli</button><button data-f="month" aria-pressed="false">Bu ay</button></div></div>
   <div class="list" id="recs"></div>
   <p class="note" id="hNote" style="margin-top:10px"></p>
 </section>
@@ -488,7 +488,7 @@ td.n{white-space:nowrap}
         <h3>Hesap</h3>
         <p class="hint" style="margin:0 0 10px" id="acMail"></p>
         <div class="bar"><button class="go alt" id="acOut" type="button">Çıkış yap</button><button class="go alt" id="acDel" type="button">Hesabımı ve verilerimi sil</button></div>
-        <div class="bar" id="acDelBox" hidden><input type="password" id="acPw" placeholder="Şifren" autocomplete="current-password" style="border:1.5px solid #dbe3ee;border-radius:14px;padding:10px;min-height:44px"><button class="go" id="acDelGo" type="button" style="background:#e0261f">Kalıcı olarak sil</button><span class="note" id="acMsg"></span></div>
+        <div class="bar" id="acDelBox" hidden><input type="password" id="acPw" placeholder="Şifren" autocomplete="new-password" style="border:1.5px solid #dbe3ee;border-radius:14px;padding:10px;min-height:44px"><button class="go" id="acDelGo" type="button" style="background:#e0261f">Kalıcı olarak sil</button><span class="note" id="acMsg"></span></div>
         <p class="hint" style="margin:10px 0 0">Kiralama işletmeleri teslim/iade kayıtlarını 5 yıl saklamakla yükümlüdür. Silmeden önce belgelerini indir.</p>
       </div>
 
