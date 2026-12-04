@@ -283,8 +283,8 @@ header.band{padding-block:14px;background:#fff;color:var(--navy);border-bottom:3
   <h2 class="ptitle">Yeni kontrol</h2>
   <p class="rolenote" id="roleNote"></p>
   <div class="car">
-    <span class="plate" id="plateView">48 BGT 048</span>
-    <label class="fld"><span>Plaka</span><input id="plate" value="48 BGT 048" maxlength="12" autocomplete="off"></label>
+    <span class="plate" id="plateView">—</span>
+    <label class="fld"><span>Plaka</span><input id="plate" placeholder="Ör. 48 ABC 123" maxlength="12" autocomplete="off"></label>
     <div class="fld ac"><label for="brand">Marka</label><input id="brand" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="brandList" autocomplete="off" placeholder="Yaz: Fiat, Renault…"><ul id="brandList" role="listbox" hidden></ul></div>
     <div class="fld ac"><label for="model">Model</label><input id="model" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="modelList" autocomplete="off" placeholder="Yaz: Egea, Clio…"><ul id="modelList" role="listbox" hidden></ul></div>
     <label class="fld"><span>Yıl</span><select id="year"></select></label>
@@ -803,7 +803,7 @@ makeAC($('#model'),$('#modelList'),()=>{const v=$('#brand').value.trim();if(!v)r
 $('#brand').addEventListener('change',()=>{const b=brandKey($('#brand').value);if(b)$('#brand').value=b;});
 $('#model').addEventListener('change',()=>{const b=brandKey($('#brand').value);const m=b&&BR[b].find(x=>norm(x)===norm($('#model').value.trim()));if(m)$('#model').value=m;});
 function carName(){return [$('#brand').value.trim(),$('#model').value.trim(),$('#year').value].filter(Boolean).join(' ');}
-$('#brand').value='Fiat';$('#model').value='Egea Sedan';
+
 const y0=new Date().getFullYear()+1;$('#year').innerHTML=Array.from({length:y0-1989},(_,i)=>`<option>${y0-i}</option>`).join('');$('#year').value=String(y0-3);
 
 /* rol */
@@ -849,6 +849,7 @@ const num=v=>v===null||v===undefined||v===''||!Number.isFinite(+v)?null:+v;
 async function run(ph){const w=$('#w-'+ph);w.style.display='none';
  const warn=t=>{w.textContent=t;w.style.display='block'};
  if(!sampler||!canImg)return warn(usta.me?'Yapay zekâ şu an kapalı. Yönetici sunucu ayarını tamamlayınca çalışır.':'Analiz için giriş yap.');
+ if(!$('#plate').value.trim()){warn('Önce aracın plakasını yaz. Belgede bu plaka görünecek.');$('#plate').focus();return;}
  const list=ANG.filter(a=>S[ph][a.id]?.blob);if(!list.length)return warn('Önce en az bir açıdan fotoğraf ekle.');
  if(!navigator.onLine)return warn('İnternet yok. Fotoğraflar telefonda duruyor; bağlantı gelince bu düğmeye tekrar bas. Sayfayı kapatma.');
  const btn=$('#run-'+ph);btn.disabled=true;S.view=null;let ok=0,step=0;busy(true,'Usta bakıyor…',0);
