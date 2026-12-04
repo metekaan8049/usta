@@ -360,7 +360,19 @@ async function route(request) {
       catch (e) { out[name] = { error: e.name + ': ' + e.message + (e.cause ? ' / ' + (e.cause.code || e.cause.message) : ''), ms: Date.now() - t0 }; }
     };
     await probe('google', 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(c.geminiModel), { headers: { 'x-goog-api-key': c.geminiKey } });
-    await probe('anthropic', 'https://api.anthropic.com/v1/models', { headers: { 'anthropic-version': '2023-06-01' } });
+    const gen = (model, gc) => probe('gen_' + model + (gc.thinkingConfig ? '_low' : ''), `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST', headers: { 'x-goog-api-key': c.geminiKey, 'content-type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Sadece {"ok":true} yaz.' }] }], generationConfig: { maxOutputTokens: 200, responseMimeType: 'application/json', ...gc } }),
+    });
+    const q = url.searchParams;
+    if (q.get('gen')) {
+      for (const mdl of q.get('gen').split(',')) { await gen(mdl, {}); await gen(mdl, { thinkingConfig: { thinkingLevel: 'low' } }); }
+    }
+    if (q.get('list')) {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': c.geminiKey }, signal: AbortSignal.timeout(8000) });
+      out.list = ((await r.json()).models || []).filter((x) => (x.supportedGenerationMethods || []).includes('generateContent')).map((x) => x.name.replace('models/', ''));
+    }
+    
     return json(out);
   }
   if (p === 'firms' && m === 'GET') return json({ firms: await sb('us_firms?select=name,aliases,supplier&order=name.asc&limit=1000') });
